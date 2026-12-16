@@ -107,7 +107,7 @@
 			},
 			{
 				"name": "current_date",
-				"description": "@utcnow('yyyy-mm-dd')",
+				"description": "@utcnow('yyyy-MM-dd')",
 				"type": "SetVariable",
 				"dependsOn": [
 					{
