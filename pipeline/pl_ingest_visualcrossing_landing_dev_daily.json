@@ -1,5 +1,5 @@
 {
-	"name": "pl_ingest_visualcrossing_landing_dev",
+	"name": "pl_ingest_visualcrossing_landing_dev_daily",
 	"properties": {
 		"activities": [
 			{
@@ -7,7 +7,7 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "web_get_apikey",
+						"activity": "current_date",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -104,6 +104,28 @@
 						"resource": "https://vault.azure.net/"
 					}
 				}
+			},
+			{
+				"name": "current_date",
+				"description": "@utcnow('yyyy-mm-dd')",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "web_get_apikey",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "date",
+					"value": "@utc"
+				}
 			}
 		],
 		"parameters": {
@@ -112,6 +134,11 @@
 			},
 			"date": {
 				"type": "string"
+			}
+		},
+		"variables": {
+			"date": {
+				"type": "String"
 			}
 		},
 		"folder": {
