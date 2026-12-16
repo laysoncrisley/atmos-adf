@@ -107,7 +107,7 @@
 			},
 			{
 				"name": "current_date",
-				"description": "@utcnow('yyyy-MM-dd')",
+				"description": "@formatDateTime(utcNow(),'yyyy-MM-dd')",
 				"type": "SetVariable",
 				"dependsOn": [
 					{
@@ -124,7 +124,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "date",
-					"value": "@utc"
+					"value": "@formatDateTime(utcNow(),'yyyy-MM-dd')"
 				}
 			}
 		],
